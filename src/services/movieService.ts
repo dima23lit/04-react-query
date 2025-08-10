@@ -14,12 +14,13 @@ if (!myKey) {
   throw new Error("VITE_API_KEY is not defined in the environment variables.");
 }
 
-const url = 'https://api.themoviedb.org/3/search/movie?include_adult=false&language=en-US&page=1';
+const url = 'https://api.themoviedb.org/3/search/movie?include_adult=false&language=en-US';
 
-export async function fetchMovies(query: string): Promise<MoviesHttpResponse>{
+export async function fetchMovies(query: string, page: number): Promise<MoviesHttpResponse>{
     const { data } = await axios.get<MoviesHttpResponse>(url, {
     params: {
-        query: query
+        query,
+        page
     },
     headers: {
         Authorization: `Bearer ${myKey}`,
