@@ -22,6 +22,7 @@ export default function App() {
 
   const handleQuery = async (queryMovie: string) => {
     setSearchMovie(queryMovie)
+    setCurrentPage(1)
   }
 
   const { data, isError, isLoading, isSuccess } = useQuery({

@@ -16,11 +16,12 @@ if (!myKey) {
 
 const url = 'https://api.themoviedb.org/3/search/movie?include_adult=false&language=en-US';
 
-export async function fetchMovies(query: string, page: number): Promise<MoviesHttpResponse>{
+export async function fetchMovies(query: string, page: number = 1): Promise<MoviesHttpResponse>{
+
     const { data } = await axios.get<MoviesHttpResponse>(url, {
     params: {
-        query,
-        page
+        query: query,
+        page: page
     },
     headers: {
         Authorization: `Bearer ${myKey}`,
